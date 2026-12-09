@@ -1,0 +1,76 @@
+{
+  "unit": [
+    {
+      "test": "vtt_to_text removes headers, timestamps and tags",
+      "passed": true
+    },
+    {
+      "test": "vtt_to_text drops repeated caption lines",
+      "passed": true
+    },
+    {
+      "test": "vtt_to_text on empty input gives empty string",
+      "passed": true
+    },
+    {
+      "test": "chunk_text makes overlapping chunks",
+      "passed": true
+    },
+    {
+      "test": "chunk_text keeps every word",
+      "passed": true
+    },
+    {
+      "test": "chunk_text on short text gives one chunk",
+      "passed": true
+    },
+    {
+      "test": "parse_json strips code fences",
+      "passed": true
+    },
+    {
+      "test": "parse_json reads plain JSON",
+      "passed": true
+    }
+  ],
+  "live": [
+    {
+      "case": "Short lecture (3 min)",
+      "url": "https://youtu.be/Cu3R5it4cQs",
+      "transcript_seconds": 4.7,
+      "words": 333,
+      "chunks": 1,
+      "answer_seconds": 9.9,
+      "answer_words": 150,
+      "status": "OK"
+    },
+    {
+      "case": "Medium talk (19 min)",
+      "url": "https://www.youtube.com/watch?v=iG9CE55wbtY",
+      "transcript_seconds": 15.3,
+      "words": 3337,
+      "chunks": 16,
+      "index_seconds": 1.5,
+      "answer_seconds": 2.4,
+      "answer_words": 109,
+      "status": "OK"
+    },
+    {
+      "case": "Long lecture (CS50, ~2 h)",
+      "url": "https://www.youtube.com/watch?v=3LPJfIKxwWc",
+      "transcript_seconds": 6.0,
+      "words": 23224,
+      "chunks": 80,
+      "index_seconds": 201.9,
+      "answer_seconds": 2.6,
+      "answer_words": 169,
+      "status": "OK"
+    },
+    {
+      "case": "Invalid link",
+      "url": "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+      "status": "Error handled",
+      "error": "ERROR: [youtube] aaaaaaaaaaa: This video is unavailable"
+    }
+  ]
+}
